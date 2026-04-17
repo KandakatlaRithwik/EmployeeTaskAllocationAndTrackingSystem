@@ -1,0 +1,5 @@
+/* index.css — minimal reset, App.css handles the design system & theming */
+/* NOTE: Do NOT set hardcoded body colors here — App.css uses CSS variables
+   for theming. Since App is imported before this file in main.jsx, anything
+   set here would override the theme-aware CSS variables in App.css. */
+#root { min-height: 100vh; }

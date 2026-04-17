@@ -1,0 +1,133 @@
+/* ════════════════════════════════════════════════════════
+   dashboard.css  —  Dashboard-specific styles
+   ════════════════════════════════════════════════════════ */
+
+/* ── Dashboard grid ───────────────────────────────────── */
+.dashGrid {
+  display:grid; grid-template-columns:1fr 1fr; gap:20px;
+}
+.dashGrid .fullWidth { grid-column:1/-1; }
+
+/* ── Priority ring ────────────────────────────────────── */
+.priorityRingWrap { display:flex; gap:20px; justify-content:center; margin-bottom:16px; }
+.priorityRing     { text-align:center; }
+.ringCircle {
+  position:relative; width:72px; height:72px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 8px;
+}
+.ringInner {
+  width:48px; height:48px; border-radius:50%;
+  background:var(--card); display:flex; align-items:center; justify-content:center;
+  font-family:var(--syne); font-size:16px; font-weight:800;
+}
+.ringLabel { font-size:11px; color:var(--muted2); }
+
+/* ── Employee card ────────────────────────────────────── */
+.empCard {
+  background:var(--card); border:1px solid var(--border); border-radius:18px;
+  padding:28px 24px; text-align:center; position:relative; overflow:hidden;
+  transition:border-color .2s, transform .2s;
+}
+.empCard:hover { transform:translateY(-3px); box-shadow:0 12px 40px rgba(0,0,0,.3); }
+.empCardGlow {
+  position:absolute; top:-40px; left:50%; transform:translateX(-50%);
+  width:100px; height:100px; border-radius:50%;
+  filter:blur(55px); opacity:.12; pointer-events:none;
+}
+.empStats { display:flex; justify-content:space-around; margin-bottom:18px; }
+.empStatVal { font-family:var(--syne); font-size:20px; font-weight:800; }
+.empStatLbl { font-size:10px; color:var(--muted); margin-top:2px; }
+
+/* ── Task list item (list view) ───────────────────────── */
+.taskListItem {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:13px; padding:14px 20px;
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  transition:border-color .2s, transform .2s;
+}
+.taskListItem:hover { border-color:var(--border2); transform:translateY(-1px); }
+
+/* ── Tab bar ──────────────────────────────────────────── */
+.tabBar {
+  display:flex; gap:3px; margin-bottom:24px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:4px; width:fit-content;
+}
+.tabBtn {
+  padding:7px 18px; border-radius:7px; font-size:12px; font-weight:600;
+  text-transform:capitalize; transition:all .15s; cursor:pointer; border:none;
+}
+.tabBtn.active { background:var(--accent); color:#fff; }
+.tabBtn:not(.active) { background:transparent; color:var(--muted2); }
+.tabBtn:not(.active):hover { background:var(--border); color:var(--text); }
+
+/* ── Underline tabs ───────────────────────────────────── */
+.ulTabBar { display:flex; gap:2px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+.ulTabBtn {
+  padding:9px 18px; font-size:13px; font-weight:600; cursor:pointer;
+  border:none; background:transparent; transition:all .15s;
+  border-bottom:2px solid transparent; margin-bottom:-1px;
+}
+.ulTabBtn.active { color:var(--accent); border-bottom-color:var(--accent); }
+.ulTabBtn:not(.active) { color:var(--muted2); }
+
+/* ── Notification panel ───────────────────────────────── */
+.notifPanel {
+  position:absolute; top:calc(100% + 10px); right:0;
+  width:300px; background:var(--card); border:1px solid var(--border);
+  border-radius:14px; overflow:hidden;
+  box-shadow:var(--shadow-lg); animation:slideDown .2s ease; z-index:300;
+}
+.notifItem {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:12px 16px; border-bottom:1px solid var(--border);
+  cursor:pointer; transition:background .15s;
+}
+.notifItem:hover { background:var(--surface); }
+.notifItem.unread { background:rgba(79,110,247,.04); }
+.notifItem:last-child { border-bottom:none; }
+
+/* ── Welcome banner ───────────────────────────────────── */
+.welcomeBanner {
+  background:linear-gradient(135deg,rgba(79,110,247,.13),rgba(124,58,237,.08));
+  border:1px solid rgba(79,110,247,.22); border-radius:var(--r);
+  padding:24px 28px; position:relative; overflow:hidden;
+  margin-bottom:28px;
+}
+
+/* ── Achievement chip ─────────────────────────────────── */
+.achieveChip {
+  background:var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:14px 16px; display:flex; align-items:center; gap:12px;
+  transition:border-color .2s;
+}
+
+/* ── Comment ──────────────────────────────────────────── */
+.comment {
+  display:flex; gap:12px;
+}
+.commentBubble {
+  flex:1; background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:13px 16px;
+}
+.commentAuthor { font-size:13px; font-weight:700; }
+.commentTime   { font-size:10px; color:var(--muted); }
+.commentText   { font-size:13px; color:var(--text2); line-height:1.65; margin-top:6px; }
+
+/* ── History timeline ─────────────────────────────────── */
+.histItem { display:flex; gap:14px; padding-bottom:18px; }
+.histDot  { width:10px; height:10px; border-radius:50%; background:var(--accent); border:2px solid var(--bg); flex-shrink:0; z-index:1; }
+.histLine { width:2px; flex:1; background:var(--border); min-height:20px; }
+.histAction { font-size:13px; color:var(--text2); font-weight:500; }
+.histMeta   { font-size:11px; color:var(--muted); margin-top:3px; }
+.histMeta strong { color:var(--muted2); }
+
+@media(max-width:900px) {
+  .dashGrid { grid-template-columns:1fr; }
+}
+
+/* ── Light mode overrides ─────────────────────────────── */
+.light .empCard:hover    { box-shadow: 0 8px 24px rgba(0,0,0,.10); }
+.light .tabBtn:not(.active):hover { background: var(--border); color: var(--text); }
+.light .notifItem.unread { background: rgba(79,110,247,.06); }

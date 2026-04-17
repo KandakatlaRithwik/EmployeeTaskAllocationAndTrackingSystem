@@ -1,0 +1,352 @@
+/* ════════════════════════════════════════════════════════
+   App.css  —  TaskFlow Design System
+   ════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+/* ── Tokens ───────────────────────────────────────────── */
+:root {
+  --bg:       #07080d;
+  --surface:  #0f1117;
+  --card:     #141720;
+  --card2:    #191e2b;
+  --border:   #1e2230;
+  --border2:  #252a3a;
+
+  --accent:   #4f6ef7;
+  --accent-h: #3d5ce5;
+  --accent2:  #7c3aed;
+  --green:    #10b981;
+  --amber:    #f59e0b;
+  --red:      #ef4444;
+  --cyan:     #06b6d4;
+  --pink:     #ec4899;
+
+  --text:     #e8eaf2;
+  --text2:    #c4c9d9;
+  --muted:    #6b7280;
+  --muted2:   #9ca3af;
+
+  --surface-translucent: rgba(15,17,23,.75);
+  --spinner-border: rgba(255,255,255,.3);
+  --spinner-top: #fff;
+  --surface-hover: rgba(255,255,255,.03);
+  --panel-bg: var(--surface);
+
+  --syne:     'Syne', sans-serif;
+  --dm:       'DM Sans', sans-serif;
+  --r:        14px;
+  --r-sm:     8px;
+  --shadow:   0 8px 32px rgba(0,0,0,.35);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.55);
+  --sidebar-w:240px;
+  --nav-h:    58px;
+}
+
+.light {
+  --bg:       #f8fafc;
+  --surface:  #ffffff;
+  --card:     #eef2ff;
+  --card2:    #dbe7f7;
+  --border:   #cbd5e1;
+  --border2:  #e2e8f0;
+
+  --text:     #0f172a;
+  --text2:    #1e293b;
+  --muted:    #334155;
+  --muted2:   #475569;
+
+  --surface-translucent: rgba(255,255,255,.95);
+  --spinner-border: rgba(15,23,42,.25);
+  --spinner-top: #0f172a;
+  --surface-hover: rgba(15,23,42,.06);
+  --panel-bg: rgba(255,255,255,.97);
+
+  /* Lighter shadows for light mode */
+  --shadow:   0 4px 20px rgba(0,0,0,.10);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.14);
+}
+
+/* ── Reset ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  {
+  background: var(--bg); color: var(--text);
+  font-family: var(--dm); -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a     { text-decoration: none; color: inherit; }
+button{ cursor: pointer; border: none; background: none; font-family: var(--dm); }
+input, textarea, select { font-family: var(--dm); }
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: var(--bg); }
+::-webkit-scrollbar-thumb  { background: var(--border2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ── Keyframes ────────────────────────────────────────── */
+@keyframes fadeUp   { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn   { from{opacity:0}                              to{opacity:1} }
+@keyframes scaleIn  { from{opacity:0;transform:scale(.94)}         to{opacity:1;transform:scale(1)} }
+@keyframes slideDown{ from{opacity:0;transform:translateY(-10px)}  to{opacity:1;transform:translateY(0)} }
+@keyframes slideRight{from{opacity:0;transform:translateX(-16px)}  to{opacity:1;transform:translateX(0)} }
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes blink    { 0%,100%{opacity:1} 50%{opacity:.15} }
+@keyframes pulseglow{
+  0%,100%{ box-shadow:0 0 0 0 rgba(79,110,247,.5); }
+  50%    { box-shadow:0 0 0 9px rgba(79,110,247,0); }
+}
+@keyframes shimmer  {
+  0%  { background-position:-600px 0; }
+  100%{ background-position: 600px 0; }
+}
+@keyframes barFill  { from{width:0} }
+@keyframes toastIn  { from{opacity:0;transform:translateX(110%)} to{opacity:1;transform:translateX(0)} }
+
+/* ── Utility animations ───────────────────────────────── */
+.fadeUp      { animation: fadeUp     .45s cubic-bezier(.22,1,.36,1) both; }
+.fadeIn      { animation: fadeIn     .3s  ease both; }
+.scaleIn     { animation: scaleIn    .35s cubic-bezier(.22,1,.36,1) both; }
+.slideRight  { animation: slideRight .4s  cubic-bezier(.22,1,.36,1) both; }
+
+/* ── Layout ───────────────────────────────────────────── */
+.appShell { display: flex; min-height: 100vh; }
+
+.mainContent {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column;
+  margin-left: var(--sidebar-w);
+  transition: margin-left .3s cubic-bezier(.4,0,.2,1);
+}
+.mainContent.collapsed { margin-left: 68px; }
+
+.pageBody { flex:1; padding:32px 36px; overflow-y:auto; }
+
+/* ── Cards ────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.card.lift:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+
+/* ── Buttons ──────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: var(--r-sm);
+  font-size: 13px; font-weight: 600;
+  transition: all .15s; white-space: nowrap; cursor: pointer;
+}
+.btnPrimary  { background:var(--accent);  color:#fff; border:none; }
+.btnPrimary:hover:not(:disabled) { background:var(--accent-h); transform:scale(1.02); }
+.btnPrimary:disabled { opacity:.6; cursor:not-allowed; }
+.btnSecondary{ background:var(--border);  color:var(--text2); border:1px solid var(--border2); }
+.btnSecondary:hover { background:var(--border2); }
+.btnGhost    { color:var(--muted2); border:1px solid var(--border); background:transparent; }
+.btnGhost:hover { border-color:var(--accent); color:var(--accent); }
+.btnDanger   { background:var(--red); color:#fff; border:none; }
+.btnDanger:hover { opacity:.85; }
+.btnSm  { padding:6px 14px;  font-size:12px; }
+.btnLg  { padding:13px 28px; font-size:15px; }
+.btnIcon{
+  width:36px; height:36px; padding:0; border-radius:var(--r-sm);
+  border:1px solid var(--border); color:var(--muted2); font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .15s; background:transparent;
+}
+.btnIcon:hover { border-color:var(--accent); color:var(--accent); background:rgba(79,110,247,.08); }
+
+/* ── Form Controls ────────────────────────────────────── */
+.formGroup { display:flex; flex-direction:column; gap:6px; }
+.formLabel {
+  font-size:11px; font-weight:700; color:var(--muted2);
+  letter-spacing:.07em; text-transform:uppercase;
+}
+.formControl {
+  width:100%; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-sm); padding:10px 14px; font-size:13px;
+  color:var(--text); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.formControl:focus  { border-color:var(--accent); box-shadow:0 0 0 3px rgba(79,110,247,.15); }
+.formControl::placeholder { color:var(--muted); }
+textarea.formControl { resize:vertical; min-height:88px; }
+select.formControl   { cursor:pointer; color-scheme:dark; }
+.light select.formControl { color-scheme:light; }
+
+/* ── Progress ─────────────────────────────────────────── */
+.progressTrack {
+  width:100%; height:5px; background:var(--border); border-radius:99px; overflow:hidden;
+}
+.progressFill {
+  height:100%; border-radius:99px;
+  animation:barFill .8s cubic-bezier(.4,0,.2,1) both;
+  transition:width .5s ease;
+}
+
+/* ── Badges / pills ───────────────────────────────────── */
+.statusBadge {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 10px; border-radius:99px;
+  font-size:10px; font-weight:700; letter-spacing:.03em;
+  border:1px solid transparent;
+}
+.dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+
+.tag {
+  font-size:10px; font-weight:600; letter-spacing:.03em;
+  color:var(--muted2); background:var(--border);
+  padding:2px 8px; border-radius:6px;
+}
+
+/* ── Page header ──────────────────────────────────────── */
+.pageHeader  { margin-bottom:28px; }
+.pageEyebrow {
+  font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.12em;
+  text-transform:uppercase; margin-bottom:6px;
+}
+.pageTitle {
+  font-family:var(--syne); font-size:26px; font-weight:800; line-height:1.1;
+}
+.pageTitle .grad {
+  background:linear-gradient(90deg,var(--accent),var(--cyan));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+
+/* ── Stats grid ───────────────────────────────────────── */
+.statsGrid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:16px;
+  margin-bottom:28px;
+}
+
+/* ── Stat card ────────────────────────────────────────── */
+.statCard {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+  padding:22px 24px; position:relative; overflow:hidden;
+  transition:border-color .2s, transform .2s;
+}
+.statCard:hover { transform:translateY(-2px); }
+.statCard .glowBlob {
+  position:absolute; width:120px; height:120px; border-radius:50%;
+  filter:blur(60px); opacity:.1; pointer-events:none; top:-30px; right:-30px;
+}
+.statCard .statIcon {
+  width:40px; height:40px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; margin-bottom:14px;
+}
+.statCard .statLabel {
+  font-size:11px; font-weight:700; color:var(--muted2);
+  letter-spacing:.06em; text-transform:uppercase; margin-bottom:4px;
+}
+.statCard .statValue {
+  font-family:var(--syne); font-size:34px; font-weight:800; line-height:1;
+  margin-bottom:5px;
+}
+.statCard .statSub { font-size:12px; color:var(--muted); }
+
+/* ── Chart card ───────────────────────────────────────── */
+.chartCard {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+  padding:24px;
+}
+.chartCard h3 {
+  font-family:var(--syne); font-size:15px; font-weight:700;
+  margin-bottom:20px; display:flex; align-items:center; gap:8px;
+}
+.chartCard h3::before {
+  content:''; display:block; width:3px; height:16px;
+  background:var(--accent); border-radius:99px;
+}
+
+/* ── Bar row ──────────────────────────────────────────── */
+.barRow { display:flex; align-items:center; gap:10px; margin-bottom:11px; }
+.barRow:last-child { margin-bottom:0; }
+.barLabel  { font-size:11px; color:var(--muted2); width:90px; flex-shrink:0; }
+.barTrack  { flex:1; height:8px; background:var(--border); border-radius:99px; overflow:hidden; }
+.barFill   { height:100%; border-radius:99px; animation:barFill .9s cubic-bezier(.4,0,.2,1) both; animation-delay:.15s; }
+.barCount  { font-size:12px; font-weight:700; width:22px; text-align:right; }
+
+/* ── Activity item ────────────────────────────────────── */
+.actItem {
+  display:flex; gap:12px; padding:10px 0;
+  border-bottom:1px solid var(--border); align-items:flex-start;
+}
+.actItem:last-child { border-bottom:none; }
+.actDot { width:8px; height:8px; border-radius:50%; margin-top:4px; flex-shrink:0; }
+.actText { font-size:12px; color:var(--muted2); line-height:1.55; flex:1; }
+.actText strong { color:var(--text); font-weight:600; }
+.actTime { font-size:10px; color:var(--muted); margin-top:2px; }
+
+/* ── Team row ─────────────────────────────────────────── */
+.teamRow { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--border); }
+.teamRow:last-child { border-bottom:none; }
+.teamInfo  { flex:1; }
+.teamName  { font-size:13px; font-weight:600; color:var(--text); margin-bottom:3px; }
+
+/* ── Skeleton ─────────────────────────────────────────── */
+.skeleton {
+  background:linear-gradient(90deg,var(--card) 25%,var(--border) 50%,var(--card) 75%);
+  background-size:600px 100%; animation:shimmer 1.5s infinite; border-radius:6px;
+}
+
+/* ── Toast stack ──────────────────────────────────────── */
+.toastStack {
+  position:fixed; bottom:26px; right:26px; z-index:9999;
+  display:flex; flex-direction:column; gap:10px; pointer-events:none;
+}
+.toast {
+  animation:toastIn .35s cubic-bezier(.22,1,.36,1) both;
+  pointer-events:all; max-width:320px;
+  background:var(--card2); border:1px solid var(--border2);
+  border-radius:12px; padding:13px 16px;
+  display:flex; align-items:flex-start; gap:10px;
+  box-shadow:0 12px 40px rgba(0,0,0,.45);
+}
+
+/* ── Modal ────────────────────────────────────────────── */
+.modalOverlay {
+  position:fixed; inset:0; background:rgba(0,0,0,.75);
+  backdrop-filter:blur(8px); display:flex; align-items:center;
+  justify-content:center; z-index:1000; padding:20px;
+  animation:fadeIn .2s ease;
+}
+.modalBox {
+  background:var(--card); border:1px solid var(--border2); border-radius:20px;
+  padding:32px; width:100%; max-width:500px;
+  animation:scaleIn .3s cubic-bezier(.22,1,.36,1);
+  box-shadow:var(--shadow-lg);
+}
+
+/* ── Divider ──────────────────────────────────────────── */
+.divider { height:1px; background:var(--border); width:100%; }
+
+/* ── Responsive ───────────────────────────────────────── */
+@media(max-width:900px) {
+  .pageBody { padding:20px 16px; }
+  .statsGrid { grid-template-columns:1fr 1fr; }
+  .dashGrid  { grid-template-columns:1fr; }
+  .mainContent { margin-left:0; }
+}
+
+/* ── Light mode component overrides ──────────────────── */
+.light .toast {
+  background: #ffffff;
+  border-color: var(--border);
+  box-shadow: 0 8px 32px rgba(0,0,0,.12);
+}
+.light .modalOverlay { background: rgba(0,0,0,.45); }
+.light .modalBox     { box-shadow: 0 12px 48px rgba(0,0,0,.18); }
+.light .skeleton {
+  background: linear-gradient(90deg, var(--card) 25%, var(--border) 50%, var(--card) 75%);
+  background-size: 600px 100%;
+}
+.light .btnSecondary {
+  background: var(--surface);
+  color: var(--text2);
+  border-color: var(--border2);
+}
+.light .btnSecondary:hover { background: var(--border); }
+.light .btnGhost { color: var(--muted); border-color: var(--border); }
+.light .tag { background: var(--border2); color: var(--muted); }
